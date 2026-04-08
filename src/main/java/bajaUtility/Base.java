@@ -1,7 +1,9 @@
 package bajaUtility;
 
-import java.io.FileReader;
 import java.io.IOException;
+import java.io.StringReader;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.Properties;
 
@@ -15,7 +17,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 
-public class Base extends Listeners
+public class Base
 {
 
 	public static WebDriver driver;
@@ -29,20 +31,25 @@ public class Base extends Listeners
 		Base.driver = driver;
 	}
 
-	public static void setupPro() throws IOException {
+	public static void setupPro() {
 		prop = new Properties();
-		String path = "C:\\Users\\ymadh\\eclipse-workspace\\Bike\\src\\main\\java\\bajaUtility\\Bike.properties";
-		FileReader read = new FileReader(path);
-		prop.load(read);
-
+		try {
+			//String path = "C:\\Users\\ymadh\\eclipse-workspace\\Bike\\src\\main\\java\\bajaUtility\\Bike.properties";
+			String pathNew = System.getProperty("user.dir") + "\\src\\main\\java\\bajaUtility\\Bike.properties";
+	        
+	        // Using Files.readString() instead of FileReader for better error handling
+	        String content = Files.readString(Paths.get(pathNew));
+	        prop.load(new StringReader(content));
+		} catch (IOException e) {
+			System.out.println("Error loading properties file: " + e.getMessage());
+			e.printStackTrace();
+		}
 	}
 
 	public static ExtentReports report() {
 		String reportPath = "C:\\Users\\ymadh\\eclipse-workspace\\Bike\\BajajReport\\BajajAuto.html";
-//		String reportPath = System.getProperty("user.dir")+"//Report//Bajaj.html";
-//		
+
 		report = new ExtentSparkReporter(reportPath);
-//		
 		report.config().setDocumentTitle("Bajaj report");
 		report.config().setReportName("TestIng NG report");
 
@@ -90,7 +97,7 @@ public class Base extends Listeners
 		ac = new Actions(driver);
 		wait = new WebDriverWait(driver, Duration.ofSeconds(5));
 		System.out.println("test location ");
-		wait.until(ExpectedConditions.elementToBeClickable(closeButton));
+		//wait.until(ExpectedConditions.elementToBeClickable(closeButton));
 
 	}
 

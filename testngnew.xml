@@ -5,6 +5,7 @@
     <classes>
       <class name="Bajaj.Bike.BajajTest"/>
       <class name="Bajaj.Bike.AutoTest"/>
+      <class name="Bajaj.Bike.BajajDomTest"/>
     </classes>
   </test> <!-- Test -->
 </suite> <!-- Suite -->

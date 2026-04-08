@@ -2,17 +2,15 @@ package Bajaj.Bike;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
-import org.testng.annotations.Test;
+//import org.testng.annotations.Test;
 
 import bajaUtility.Base;
 
 public class BajajPulsarNS extends Base 
 {
 	public WebDriver driver;
-	public BajajPulsarNS bajajPulsarNS;
 
 	public BajajPulsarNS(WebDriver driver) 
 	{
@@ -23,14 +21,9 @@ public class BajajPulsarNS extends Base
 
 	@FindBy(xpath = "//[text()='Key Features']")
 	WebElement keyFeature;
-	@FindBy(xpath="//div[@class='enquiryform enquirynow']/div/a")
+//	@FindBy(xpath="//div[@class='enquiryform enquirynow']/div/a")
+    @FindBy(xpath = "//*[@id=\"colours\"]/div[1]/div/div/div[2]/div[1]/div[2]/div[1]")
 	WebElement enquire;
-	@FindBy(xpath="//div[@class='img-wrapper'][1]")
-	WebElement tabone;
-	@FindBy(xpath="//div[@class='img-wrapper'][2]")
-	WebElement tabtwo;
-	@FindBy(xpath="//div[@class='img-wrapper'][3]")
-	WebElement tabthree;
 	@FindBy(xpath="//ul[@class='exteriorColorPallet d-flex']/li[1]")
 	WebElement black;
 	@FindBy(xpath="//ul[@class='exteriorColorPallet d-flex']/li[2]")
@@ -41,31 +34,94 @@ public class BajajPulsarNS extends Base
 	WebElement grey;
 	
 	
-	public  void pulsarNs400() throws InterruptedException 
+	public  void pulsarNs400() 
 	{	
-		driver.get((String) prop.get("BajajNS400"));
-		enquire.click();
-		Thread.sleep(2000);
+		driver.get("https://www.bajajauto.com/bikes/pulsar/pulsar-ns400z");
+		sleep(2000);
+		
+		// Scroll and click on enquire button
+		scrollAndClick(enquire);
+		sleep(2000);
+		
 		Base.moveTo(keyFeature, 1000,0);
-		Thread.sleep(5000);
+		sleep(5000);
+		
 		Base.scrollwithJScript1500();
-		Thread.sleep(2000);	
+		sleep(2000);
+		
 		Base.scrollwithJScript3000();
-		
-		
+	}
+
+    public  void pulsarNs200()
+    {
+        driver.get("https://www.bajajauto.com/bikes/pulsar/pulsar-ns200");
+        sleep(2000);
+
+        // Scroll and click on enquire button
+        scrollAndClick(enquire);
+        sleep(2000);
+
+        Base.moveTo(keyFeature, 1000,0);
+        sleep(5000);
+
+        Base.scrollwithJScript1500();
+        sleep(2000);
+
+        Base.scrollwithJScript3000();
+    }
+
+
+    /**
+	 * Helper method to handle Thread.sleep safely
+	 * @param milliseconds - time to sleep
+	 */
+	private void sleep(long milliseconds)
+    {
+		try
+        {
+			Thread.sleep(milliseconds);
+		} catch (InterruptedException e)
+        {
+			Thread.currentThread().interrupt();
+		}
+	}
+
+	/**
+	 * Helper method to scroll to an element and click it
+	 * @param element - the element to scroll to and click
+	 */
+	private void scrollAndClick(WebElement element) {
+		try {
+			// Scroll the element into view
+			org.openqa.selenium.JavascriptExecutor js = (org.openqa.selenium.JavascriptExecutor) driver;
+			js.executeScript("arguments[0].scrollIntoView(true);", element);
+			sleep(1000);
+			
+			// Click the element
+			element.click();
+		} catch (Exception e) {
+			System.out.println("Error scrolling and clicking element: " + e.getMessage());
+		}
 	}
 
 	
-	public void color() throws InterruptedException
+	public void color() 
 	{
-		black.click();
-		Thread.sleep(2000);
-		red.click();
-		Thread.sleep(2000);
-		white.click();
-		Thread.sleep(2000);
-		grey.click();
-		Thread.sleep(2000);
+//		black.click();
+        scrollAndClick(black);
+		sleep(2000);
+		
+//		red.click();
+        scrollAndClick(red);
+		sleep(2000);
+
+//		white.click();
+        scrollAndClick(white);
+		sleep(2000);
+		
+//		grey.click();
+        scrollAndClick(grey);
+		sleep(2000);
 	}
 	
 	

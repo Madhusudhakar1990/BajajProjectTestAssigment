@@ -7,7 +7,7 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
-public class Listeners implements ITestListener
+class Listeners implements ITestListener
 {
 	ExtentTest test ;
 	ExtentReports reprt = new ExtentReports();

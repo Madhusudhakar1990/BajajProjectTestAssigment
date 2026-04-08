@@ -1,7 +1,5 @@
 package Bajaj.Bike;
 
-import java.io.IOException;
-
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
@@ -10,48 +8,57 @@ import org.testng.annotations.Test;
 import bajaUtility.Base;
 
 public class AutoTest {
-	public WebDriver driver;;
+	public WebDriver driver;
 	public BajajMainPage bajajMainPage;
-	public static Base base;
 
 	@BeforeTest
-	public void engineStart() throws IOException 
+	public void engineStart() 
 	{
 		Base.setupPro();
 		Base.report();
 		driver = Base.browserStart();
+    //    System.out.println("Browser is started");
 	}
 
 	@Test
-	public void start() throws InterruptedException 
-	{
+	public void start() {
 		Base.reprt.createTest("start ");
 		bajajMainPage = new BajajMainPage(driver);
-		Thread.sleep(5000);
 		bajajMainPage.subsribeFrame();
 		driver.navigate().refresh();
 		bajajMainPage.cookieDisclaimer();
 		driver.navigate().refresh();
 		bajajMainPage.enquireBoard();
 		bajajMainPage.move();
-		Thread.sleep(5000);
 		bajajMainPage.searchBike();
-		Base.browserStop();
+//		Base.browserStop();
 		Base.reprt.flush();
 	}
-	
-//	Base.reprt.createTest("main url started ");
-//	Base.reprt.flush();
-	
-	
 
-//	@AfterTest
-//	public void browserStopTest() throws InterruptedException 
-//	{
-//		base = new Base(driver);
-//	//	Base.browserStop();
-//	
-//
-//	}
+    @Test
+    public void crawling() {
+        Base.reprt.createTest("start ");
+        bajajMainPage = new BajajMainPage(driver);
+        bajajMainPage.clickMotorcyclesMenu();
+        bajajMainPage.clickBajajFreedomMenu();
+        bajajMainPage.clickDiscBreakerMenu();
+        bajajMainPage.clickDrumBreakerMenu();
+        bajajMainPage.clickPulsarMenu();
+        bajajMainPage.clickDominarMenu();
+        bajajMainPage.clickAvengerMenu();
+        bajajMainPage.clickPlatinaMenu();
+        bajajMainPage.clickCTMenu();
 
+        Base.reprt.flush();
+    }
+
+
+    @AfterTest
+	public void browserStopTest()
+	{
+		// Base is a utility class, no need to instantiate it
+		 Base.browserStop(); // is already called in the test method
+
+
+	}
 }
